@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kong's Legacy | Chocolate Artesanal</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:
+            linear-gradient(rgba(22,10,5,0.85), rgba(22,10,5,0.92)),
+            url('img/mata.jpg');
+            background-size:cover;
+            background-attachment:fixed;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav{
+            width:100%;
+            padding:20px 8%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:fixed;
+            top:0;
+            left:0;
+            z-index:1000;
+            background:rgba(32,16,8,0.55);
+            backdrop-filter:blur(10px);
+            border-bottom:1px solid rgba(255,255,255,0.08);
+        }
+
+        /* ESPACIO PARA EL LOGO PNG */
+
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+
+        .logo img{
+            width:85px;
+            height:85px;
+            object-fit:contain;
+            border-radius:50%;
+            background:rgba(255,255,255,0.08);
+            padding:8px;
+            box-shadow:0 0 25px rgba(255,190,90,0.35);
+            border:2px solid rgba(255,255,255,0.1);
+        }
+
+        .logo h1{
+            color:#f9d28b;
+            font-size:30px;
+            font-weight:800;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+            gap:35px;
+        }
+
+        nav ul li a{
+            color:#fff5e1;
+            text-decoration:none;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#ffcf7d;
+        }
+
+        /* ================= HERO ================= */
+
+        header{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:140px 8% 60px;
+        }
+
+        .hero{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:60px;
+            flex-wrap:wrap;
+            width:100%;
+            max-width:1400px;
+        }
+
+        .hero-text{
+            flex:1;
+        }
+
+        .hero-text span{
+            color:#8bd17c;
+            font-weight:600;
+            letter-spacing:2px;
+            text-transform:uppercase;
+            font-size: 50px;
+        }
+
+        .hero-text h2{
+            font-size:75px;
+            line-height:1.1;
+            margin-top:15px;
+            color:#ffcf7d;
+            text-shadow:4px 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .hero-text h3{
+            margin-top:20px;
+            color:#d6ffbc;
+            font-size:28px;
+            font-weight:500;
+        }
+
+        .hero-text p{
+            margin-top:30px;
+            line-height:1.9;
+            color:#f4e8d9;
+            font-size:18px;
+            max-width:700px;
+        }
+
+
+        .btn{
+            padding:16px 35px;
+            border-radius:50px;
+            text-decoration:none;
+            font-weight:700;
+            transition:0.4s;
+        }
+
+        .btn-primary{
+            background:linear-gradient(45deg,#ffb347,#ffd36b);
+            color:#2d1307;
+            box-shadow:0 10px 25px rgba(255,179,71,0.35);
+        }
+
+        .btn-primary:hover{
+            transform:translateY(-5px);
+        }
+
+        .btn-secondary{
+            border:2px solid #8bd17c;
+            color:#dfffd3;
+        }
+
+        .btn-secondary:hover{
+            background:#8bd17c;
+            color:#2b1207;
+        }
+
+        .hero-image{
+            flex:1;
+            display:flex;
+            justify-content:center;
+        }
+
+        .hero-image img{
+            width:100%;
+            max-width:520px;
+            border-radius:35px;
+            border:4px solid rgba(255,255,255,0.08);
+            box-shadow:0 20px 45px rgba(0,0,0,0.6);
+            transform:rotate(-3deg);
+        }
+
+        /* ================= SECTION ================= */
+
+        section{
+            padding:100px 8%;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:70px;
+        }
+
+        .section-title h2{
+            font-size:50px;
+            color:#ffcf7d;
+        }
+
+        .section-title p{
+            margin-top:15px;
+            color:#dbe8d4;
+        }
+
+        /* ================= CARDS ================= */
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:35px;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.06);
+            border:1px solid rgba(255,255,255,0.08);
+            backdrop-filter:blur(8px);
+            padding:40px;
+            border-radius:30px;
+            transition:0.4s;
+            box-shadow:0 15px 30px rgba(0,0,0,0.25);
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+            background:rgba(139,209,124,0.1);
+        }
+
+        .card h3{
+            color:#ffd07d;
+            margin-bottom:20px;
+            font-size:25px;
+        }
+
+        .card p{
+            color:#f7ede2;
+            line-height:1.9;
+        }
+
+        /* ================= NUTRITION ================= */
+
+        .nutrition{
+            background:linear-gradient(135deg,#2c1408,#4d2712,#1f3d20);
+            border-radius:40px;
+            padding:70px;
+            box-shadow:0 20px 45px rgba(0,0,0,0.45);
+        }
+
+        .nutrition-content{
+            display:flex;
+            align-items:center;
+            gap:60px;
+            flex-wrap:wrap;
+        }
+
+        .nutrition-text{
+            flex:1;
+        }
+
+        .nutrition-text h2{
+            font-size:55px;
+            color:#ffcf7d;
+            margin-bottom:25px;
+        }
+
+        .nutrition-text p{
+            color:#f3e5d6;
+            line-height:2;
+            font-size:17px;
+        }
+
+        .nutrition-list{
+            margin-top:30px;
+        }
+
+        .nutrition-list li{
+            list-style:none;
+            margin-bottom:15px;
+            color:#d8ffc7;
+            font-size:18px;
+        }
+
+        .nutrition-image{
+            flex:1;
+            display:flex;
+            justify-content:center;
+        }
+
+        .nutrition-image img{
+            width:100%;
+            max-width:450px;
+            border-radius:30px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer{
+            background:#140904;
+            padding:50px 20px;
+            text-align:center;
+            border-top:1px solid rgba(255,255,255,0.08);
+        }
+
+        footer h2{
+            color:#ffcf7d;
+            margin-bottom:15px;
+            font-size:32px;
+        }
+
+        footer p{
+            color:#d7c0aa;
+            line-height:1.8;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:950px){
+
+            nav{
+                flex-direction:column;
+                gap:20px;
+            }
+
+            .hero-text h2{
+                font-size:55px;
+            }
+
+            .hero-text h3{
+                font-size:22px;
+            }
+
+            .nutrition{
+                padding:40px;
+            }
+
+            .nutrition-text h2{
+                font-size:40px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="logo">
+
+            <!-- AQUI COLOCAS TU LOGO PNG -->
+            <img src="img/log.png" alt="Logo Kong's Legacy">
+
+            <h1>Kong's Legacy</h1>
+
+        </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+
+    <header>
+
+        <div class="hero">
+
+            <div class="hero-text">
+
+                <span>Bean to Bar</span>
+
+                <h2>75% CACAO</h2>
+
+                <h3>“Arre Chocolate, energía que te pone en marcha”</h3>
+
+                <p>
+                    Kong's Legacy nace del auténtico cacao cultivado bajo prácticas 
+                    agroforestales responsables. Nuestro chocolate Bean to Bar combina 
+                    la intensidad del cacao oscuro con los colores y la esencia de la naturaleza, 
+                    ofreciendo una experiencia artesanal llena de energía, antioxidantes y sabor real.
+                </p>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img src="img/finca.jpeg" alt="Chocolate">
+
+            </div>
+
+        </div>
+
+    </header>
+    <!-- ================= HISTORIA ================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Nuestra Historia</h2>
+
+        <p>
+            Un legado familiar convertido en pasión por el cacao artesanal.
+        </p>
+
+    </div>
+
+    <div class="nutrition">
+
+        <div class="nutrition-content">
+
+            <div class="nutrition-text">
+
+                <h2>El Cacao Como Herencia</h2>
+
+                <p>
+                    El cacao forma parte del legado de mis antepasados desde la época de mi bisabuelo.
+                    Durante toda nuestra vida, el cacao es parte de nuestra economía, 
+                    gastronomía, tradiciones e identidad cultural.
+                </p>
+
+                <br>
+
+                <p>
+                    Hace algunos años descubrí los grandes beneficios nutricionales del cacao e
+                    investigando descubrí que es un super alimento, y comencé a trasformar el cacao a chocolate
+                    de forma artesanal, aprendiendo cada proceso y perfeccionando cada detalle.
+                </p>
+
+                <br>
+
+                <p>
+                    Hoy en día decidí convertir esta pasión en una gran oportunidad para que más personas
+                    en el mundo puedan disfrutar del auténtico sabor y los beneficios del cacao en una
+                    barra de chocolate oscuro al 75% cacao.
+                </p>
+
+            </div>
+
+            <div class="nutrition-image">
+
+                <img src="img/cacao.jpeg" alt="Historia del cacao">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- ================= VALORES ================= -->
+
+    <section>
+
+        <div class="section-title">
+
+            <h2>Nuestra Esencia Natural</h2>
+
+            <p>
+                Cacao sostenible, energía natural y tradición artesanal.
+            </p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>🌿 Agroforetal </h3>
+
+                <p>
+                    Nuestro cacao se cultiva respetando los ecosistemas naturales,
+                    preservando la biodiversidad y promoviendo prácticas agrícolas sostenibles.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🍫 Bean to Bar</h3>
+                <p>
+                    Desde el grano hasta la barra, cada etapa es cuidadosamente elaborada
+                    para conservar el sabor auténtico y la calidad premium del cacao.
+                </p>
+            </div>
+            <div class="card">
+                <h3>⚡ Super Alimento</h3>
+                <p>
+                    El chocolate oscuro 75% cacao aporta antioxidantes, minerales y energía natural,
+                    convirtiéndose en un aliado saludable para tu día.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- ================= NUTRICION ================= -->
+
+    <section>
+        <div class="nutrition">
+            <div class="nutrition-content">
+                <div class="nutrition-text">
+                    <h2>Nutrición y Energía Natural</h2>
+                    <p>
+                        Nuestra Misión es resaltar el valor nutricional del cacao como un super alimento.
+                        Kong's Legacy transforma el cacao fino de aroma en una experiencia intensa,
+                        saludable y artesanal.
+                    </p>
+                    <ul class="nutrition-list">
+                        <li>✔ Rico en antioxidantes naturales</li>
+
+                        <li>✔ Fuente de magnesio y hierro</li>
+
+                        <li>✔ Menor contenido de azúcar</li>
+
+                        <li>✔ Favorece la energía y concentración</li>
+
+                        <li>✔ Elaboración artesanal premium</li>
+                    </ul>
+                </div>
+                <div class="nutrition-image">
+
+                    <img src="img/bara 2.jpeg" alt="Cacao Natural">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <h2>Kong's Legacy</h2>
+        <p>
+            Chocolate oscuro artesanal • 75% cacao • Bean to Bar • Energía natural que te pone en marcha
+        </p>
+        <p>
+            correo: rociosolpin@gmail.com  +539 999364771
+        </p>
+        <p>
+            Ecuador - Manabi - Portoviejo
+        </p>
+    </footer>
+</body>
+</html>
